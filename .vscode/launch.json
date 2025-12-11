@@ -1,0 +1,14 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Spring Boot-PruebaTecnica1DesarrolloFullStackApplication<Prueba-Tecnica-1-Desarrollo-Full-Stack>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "com.example.demo.PruebaTecnica1DesarrolloFullStackApplication",
+            "projectName": "Prueba-Tecnica-1-Desarrollo-Full-Stack",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        }
+    ]
+}

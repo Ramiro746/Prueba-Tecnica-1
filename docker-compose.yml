@@ -1,0 +1,37 @@
+version: "3.8"
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: postgres_db
+    environment:
+      POSTGRES_DB: coches_db
+      POSTGRES_USER: usuario
+      POSTGRES_PASSWORD: pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  backend:
+    build: "./Prueba Técnica 1 - Desarrollo Full Stack"
+    container_name: springboot_backend
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/coches_db
+      SPRING_DATASOURCE_USERNAME: usuario  
+      SPRING_DATASOURCE_PASSWORD: pass
+    ports:
+      - "8080:8080"
+    depends_on:
+      - postgres  
+
+  frontend:
+    build: "./Prueba Técnica 1 -  Front End Vue"
+    container_name: vue_frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:
